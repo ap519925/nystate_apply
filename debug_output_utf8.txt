@@ -1,0 +1,28 @@
+﻿Fetching: https://www.statejobsny.com/public/vacancyTable.cfm?searchResults=Yes&Keywords=&JobCategory=7&GovernmentBranch=&Agency=&Location=&Grade=&SalaryMin=&SalaryMax=&SalaryType=Annual&JobType=1&DatePosted=&Submit=Search
+HTTP Status: 200
+Page title: StateJobsNY - General Public: Jobs Open to the General Public
+Total <table> tags: 1
+Total <tr> tags: 1975
+Total <a> with vacancyDetails: 1974
+Total <a> with vacancy: 1977
+  Link: /public/vacancyTable.cfm | Vacancies
+  Link: vacancyTable.cfm?searchResults=yes&minDate=04/07/26&maxDate=04/07/26 | Today's Postings
+  Link: vacancyTable.cfm?searchResults=yes&minDate=04/06/26&maxDate=04/06/26 | Yesterday's Postings
+  Link: vacancyDetailsView.cfm?id=213415 | Habilitation Specialist 1
+  Link: vacancyDetailsView.cfm?id=213392 | Veterans Benefits Advisor 1 - VID 213392
+
+Body snippet (first 800 chars):
+<iframe src=https://www.googletagmanager.com/ns.html?id=GTM-N7KVP95Z height="0" width="0" style="display:none;visibility:hidden"></iframe> <iframe width="100%" height="86px" src="//static-assets.ny.gov/load_global_menu/ajax?iframe=true" frameborder="0" style="border:none; overflow:hidden; width:100%; height:86px;" scrolling="no"> Your browser does not support iFrames </iframe> var _NY = { HOST: "static-assets.ny.gov", BASE_HOST: "www.ny.gov", hideSettings: false, hideSearch: false }; (function (document, bundle, head) { head = document.getElementsByTagName('head')[0]; bundle = document.createElement('script'); bundle.type = 'text/javascript'; bundle.async = true; bundle.src = "//static-assets.ny.gov/sites/all/widgets/universal-navigation/js/dist/global-nav-bundle.js"; head.appendChild(bund
+
+--- Table row samples ---
+Table 0: 1975 rows
+  Row 0: [Item┬á# | Title | Grade | Posted | Deadline | Agency | County]
+  Row 1: [213415 | Habilitation Specialist 1 | 14 | 04/07/26 | 04/21/26 | People With Developmental Disa | Franklin]
+  Row 2: [213392 | Veterans Benefits Advisor 1 -  | 18 | 04/07/26 | 04/23/26 | Veterans' Services, Department | Erie]
+
+--- Testing without JobType filter ---
+Status: 200 | Title: StateJobsNY - General Public: Jobs Open to the General Public
+vacancy links: 87
+  Link: /public/vacancyTable.cfm | Vacancies
+  Link: vacancyTable.cfm?searchResults=yes&minDate=04/07/26&maxDate=04/07/26 | Today's Postings
+  Link: vacancyTable.cfm?searchResults=yes&minDate=04/06/26&maxDate=04/06/26 | Yesterday's Postings

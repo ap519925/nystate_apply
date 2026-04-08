@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StateJobs NY – IT Application Emailer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Sidebar ─────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">📨</div>
+      <div>
+        <div class="brand-title">StateJobs</div>
+        <div class="brand-sub">IT Emailer</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="jobs" id="nav-jobs">
+        <span class="nav-icon">💼</span>
+        <span>IT Job Listings</span>
+      </a>
+      <a href="#" class="nav-item" data-page="compose" id="nav-compose">
+        <span class="nav-icon">✉️</span>
+        <span>Compose Email</span>
+      </a>
+      <a href="#" class="nav-item" data-page="log" id="nav-log">
+        <span class="nav-icon">📋</span>
+        <span>Sent Log</span>
+        <span class="badge" id="log-badge" style="display:none"></span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-status" id="sidebar-status">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">Not configured</span>
+    </div>
+  </aside>
+
+  <!-- ── Main ────────────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- ══ PAGE: Jobs ════════════════════════════════════════════════════ -->
+    <section class="page active" id="page-jobs">
+      <header class="page-header">
+        <div>
+          <h1>State Job Listings</h1>
+          <p class="page-sub">Live listings from statejobsny.com</p>
+        </div>
+        <button class="btn btn-primary" id="btn-fetch-jobs">
+          <span class="btn-icon">🔄</span> Fetch Listings
+        </button>
+      </header>
+
+      <div class="search-bar" style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <input type="text" id="job-search" placeholder="Keywords (e.g. programmer)" style="flex: 1; min-width: 200px;" />
+        
+        <select id="job-category" class="form-select" style="padding: 10px 14px; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text);">
+          <option value="">All Categories</option>
+          <option value="1">Administration, Human Resources and Clerical</option>
+          <option value="2">Agriculture, Natural Resources and Environmental Sciences</option>
+          <option value="4">Education, Teaching</option>
+          <option value="5">Health Care, Human/Social Services</option>
+          <option value="7" selected>I.T. Engineering, Sciences</option>
+          <option value="8">Law, Public Safety, Security</option>
+          <option value="9">Trades, General Services</option>
+        </select>
+      </div>
+
+      <div id="jobs-status" class="info-banner" style="display:none"></div>
+
+      <div id="jobs-grid" class="jobs-grid">
+        <div class="empty-state" id="jobs-empty">
+          <div class="empty-icon">🏛️</div>
+          <h3>No listings loaded yet</h3>
+          <p>Click <strong>Fetch Listings</strong> to pull current IT openings from StateJobsNY.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PAGE: Compose ══════════════════════════════════════════════════ -->
+    <section class="page" id="page-compose">
+      <header class="page-header">
+        <div>
+          <h1>Compose Application</h1>
+          <p class="page-sub">Review and send your email for the selected job</p>
+        </div>
+        <button class="btn btn-ghost" id="btn-back-to-jobs">← Back to Listings</button>
+      </header>
+
+      <div class="compose-layout">
+        <!-- Job Info Card -->
+        <div class="card job-info-card">
+          <div class="card-label">Job Details</div>
+          <div class="job-detail-grid" id="compose-job-details">
+            <div class="detail-loading">
+              <div class="spinner"></div>
+              <span>Loading job details…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Compose Card -->
+        <div class="card compose-card">
+          <div class="card-label">Email</div>
+
+          <div class="form-group">
+            <label for="email-to">To</label>
+            <input type="email" id="email-to" placeholder="hr@agency.ny.gov" />
+          </div>
+
+          <div class="form-group">
+            <label for="email-subject">Subject</label>
+            <input type="text" id="email-subject" placeholder="Vacancy ID #XXXXXX – Application" />
+          </div>
+
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="cover-letter-body">Cover Letter (Generates as PDF)</label>
+            <button class="btn btn-ghost" id="btn-generate-ai" style="display:none; font-size: 13px; padding: 4px 10px;">🪄 Generate Cover Letter</button>
+          </div>
+          <div class="form-group">
+            <textarea id="cover-letter-body" rows="6" placeholder="Generate an AI cover letter or type one here. It will be automatically attached as a PDF." style="margin-bottom: 15px;"></textarea>
+          </div>
+
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="email-body">Message Body</label>
+          </div>
+          <div class="form-group">
+            <textarea id="email-body" rows="6" placeholder="Dear Hiring Manager,&#10;&#10;Please find my resume attached…"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="include-cover-letter" />
+              <span>Attach cover letter (if uploaded)</span>
+            </label>
+          </div>
+
+          <div class="attachments-preview" id="attachments-preview">
+            <div class="attach-chip" id="chip-resume">
+              <span class="chip-icon">📄</span>
+              <span id="chip-resume-name">No resume</span>
+            </div>
+            <div class="attach-chip hidden" id="chip-cover">
+              <span class="chip-icon">📝</span>
+              <span id="chip-cover-name">No cover letter</span>
+            </div>
+          </div>
+
+          <div class="notes-block" id="notes-block" style="display:none">
+            <div class="notes-label">📌 Agency Instructions</div>
+            <div class="notes-text" id="notes-text"></div>
+          </div>
+
+          <div id="compose-status" class="status-msg" style="display:none"></div>
+
+          <button class="btn btn-send" id="btn-send">
+            <span>Send Application</span>
+            <span class="btn-icon">🚀</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PAGE: Sent Log ════════════════════════════════════════════════ -->
+    <section class="page" id="page-log">
+      <header class="page-header">
+        <div>
+          <h1>Sent Log</h1>
+          <p class="page-sub">All applications you've sent through this tool</p>
+        </div>
+        <button class="btn btn-ghost" id="btn-refresh-log">🔄 Refresh</button>
+      </header>
+
+      <div id="log-list" class="log-list">
+        <div class="empty-state" id="log-empty">
+          <div class="empty-icon">📭</div>
+          <h3>No emails sent yet</h3>
+          <p>Sent applications will appear here after you hit Send.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PAGE: Settings ════════════════════════════════════════════════ -->
+    <section class="page" id="page-settings">
+      <header class="page-header">
+        <div>
+          <h1>Settings</h1>
+          <p class="page-sub">Configure your Gmail credentials, resume, and defaults</p>
+        </div>
+      </header>
+
+      <div class="settings-grid">
+
+        <!-- Gmail Credentials -->
+        <div class="card settings-card">
+          <div class="card-label">📧 Gmail Credentials</div>
+          <p class="settings-hint">
+            You need a <strong>Gmail App Password</strong> — not your regular password.<br />
+            <a href="https://myaccount.google.com/apppasswords" target="_blank" class="link">
+              Create one here →
+            </a>
+            (requires 2-Step Verification to be on)
+          </p>
+
+          <div class="form-group">
+            <label for="cfg-sender-name">Your Full Name</label>
+            <input type="text" id="cfg-sender-name" placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-gmail">Gmail Address</label>
+            <input type="email" id="cfg-gmail" placeholder="you@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-password">App Password</label>
+            <div class="password-wrap">
+              <input type="password" id="cfg-password" placeholder="xxxx xxxx xxxx xxxx" autocomplete="new-password" />
+              <button class="btn-eye" id="btn-toggle-pw" title="Show/hide password">👁</button>
+            </div>
+            <small class="field-hint">Leave blank to keep the saved password unchanged.</small>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-save-config">Save Credentials</button>
+            <button class="btn btn-ghost" id="btn-verify">Test Connection</button>
+          </div>
+          <div id="settings-status" class="status-msg" style="display:none"></div>
+        </div>
+
+        <!-- Gemini API Key -->
+        <div class="card settings-card">
+          <div class="card-label">✨ Gemini AI Settings</div>
+          <p class="settings-hint">
+            To generate AI cover letters based on your resume, enter a <strong>Google Gemini API Key</strong>. <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link">Get one here</a>.
+          </p>
+
+          <div class="form-group">
+            <label for="cfg-gemini-key">Gemini API Key</label>
+            <input type="password" id="cfg-gemini-key" placeholder="AIzaSy..." />
+          </div>
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="card settings-card">
+          <div class="card-label">📄 Resume</div>
+          <p class="settings-hint">Upload your resume (PDF or Word). It will be attached to every email.</p>
+
+          <div class="drop-zone" id="drop-resume">
+            <div class="drop-icon">☁️</div>
+            <div class="drop-text">
+              <strong>Drag &amp; drop</strong> your resume here, or
+              <label class="link" for="input-resume" style="cursor:pointer">browse</label>
+            </div>
+            <div class="drop-hint">PDF, DOC, DOCX — max 10 MB</div>
+            <input type="file" id="input-resume" accept=".pdf,.doc,.docx" style="display:none" />
+          </div>
+          <div class="uploaded-file" id="resume-uploaded" style="display:none">
+            <span class="file-icon">📄</span>
+            <span id="resume-name-display"></span>
+            <button class="btn-remove" id="btn-remove-resume">✕</button>
+          </div>
+        </div>
+
+        <!-- Cover Letter Upload -->
+        <div class="card settings-card">
+          <div class="card-label">📝 Cover Letter <span class="optional-tag">Optional</span></div>
+          <p class="settings-hint">Upload a cover letter to optionally attach when agencies request one.</p>
+
+          <div class="drop-zone" id="drop-cover">
+            <div class="drop-icon">☁️</div>
+            <div class="drop-text">
+              <strong>Drag &amp; drop</strong> your cover letter here, or
+              <label class="link" for="input-cover" style="cursor:pointer">browse</label>
+            </div>
+            <div class="drop-hint">PDF, DOC, DOCX — max 10 MB</div>
+            <input type="file" id="input-cover" accept=".pdf,.doc,.docx" style="display:none" />
+          </div>
+          <div class="uploaded-file" id="cover-uploaded" style="display:none">
+            <span class="file-icon">📝</span>
+            <span id="cover-name-display"></span>
+            <button class="btn-remove" id="btn-remove-cover">✕</button>
+          </div>
+        </div>
+
+        <!-- Default Email Body -->
+        <div class="card settings-card">
+          <div class="card-label">✏️ Default Email Body</div>
+          <p class="settings-hint">This pre-fills the message body when composing. You can edit it per-job.</p>
+          <div class="form-group">
+            <textarea id="cfg-default-body" rows="8"></textarea>
+          </div>
+          <button class="btn btn-primary" id="btn-save-body">Save Default Body</button>
+          <div id="body-status" class="status-msg" style="display:none"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Job Detail Modal ──────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none">
+    <div class="modal" id="job-modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-body">
+        <div class="spinner-center"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ────────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
